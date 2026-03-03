@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indian Tip Calculator 2026</title>
+    <style>
+        /* CSS: Modern and Attractive Design */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9933 0%, #ffffff 50%, #138808 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+        h2 { 
+            color: #2c3e50; 
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-left: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #ff9933; }
+        
+        button {
+            background-color: #138808;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.2s, background 0.3s;
+        }
+        button:hover { 
+            background-color: #0d6b06; 
+            transform: translateY(-2px);
+        }
+        #result {
+            margin-top: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 5px solid #ff9933;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Tip Calculator</h2>
+        
+        <div class="input-group">
+            <label>Bill Amount (₹)</label>
+            <input type="number" id="billAmount" placeholder="e.g. 500">
+        </div>
+
+        <div class="input-group">
+            <label>Tip Percentage (%)</label>
+            <input type="number" id="tipPercent" placeholder="e.g. 10">
+        </div>
+
+        <button onclick="handleCalculation()">Calculate Total</button>
+        
+        <div id="result">Total will appear here</div>
+    </div>
+
+    <script>
+        /** 
+         * 1. USER-DEFINED FUNCTION
+         * Logic to calculate the total including the tip.
+         */
+        function calculateRupeeTotal(bill, tip) {
+            const tipAmount = bill * (tip / 100);
+            return bill + tipAmount;
+        }
+
+        /**
+         * 2. USER-DEFINED FUNCTION
+         * Orchestrates the standard functions and UI updates.
+         */
+        function handleCalculation() {
+            // STANDARD FUNCTIONS: Fetching values from DOM
+            const billValue = document.getElementById('billAmount').value;
+            const tipValue = document.getElementById('tipPercent').value;
+
+            // STANDARD FUNCTION: parseFloat() to convert text to numbers
+            const bill = parseFloat(billValue);
+            const tip = parseFloat(tipValue);
+
+            // STANDARD FUNCTION: isNaN() for validation
+            if (isNaN(bill) || bill <= 0) {
+                alert("Please enter a valid bill amount!"); // STANDARD FUNCTION: alert()
+                return;
+            }
+
+            // Using our USER-DEFINED function
+            const finalTotal = calculateRupeeTotal(bill, tip);
+
+            // STANDARD FUNCTION: .toLocaleString() 
+            // Formats number specifically to Indian Rupee currency style
+            const formattedTotal = finalTotal.toLocaleString('en-IN', {
+                maximumFractionDigits: 2,
+                style: 'currency',
+                currency: 'INR'
+            });
+
+            // STANDARD FUNCTION: console.log() for debugging
+            console.log("Calculated Total for 2026: " + formattedTotal);
+
+            // Updating the UI
+            document.getElementById('result').innerHTML = "Total Bill: " + formattedTotal;
+        }
+    </script>
+
+</body>
+</html>
